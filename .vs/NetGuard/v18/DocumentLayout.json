@@ -1,0 +1,41 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\cis 4\\netguard-ai-backend (2)\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{FCAE6C8A-DB2F-4F41-BA9A-6CCE859E8674}|src\\NetGuard.Web\\NetGuard.Web.csproj|d:\\cis 4\\netguard-ai-backend (2)\\src\\netguard.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FCAE6C8A-DB2F-4F41-BA9A-6CCE859E8674}|src\\NetGuard.Web\\NetGuard.Web.csproj|solutionrelative:src\\netguard.web\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\cis 4\\netguard-ai-backend (2)\\src\\NetGuard.Web\\Program.cs",
+              "RelativeDocumentMoniker": "src\\NetGuard.Web\\Program.cs",
+              "ToolTip": "D:\\cis 4\\netguard-ai-backend (2)\\src\\NetGuard.Web\\Program.cs",
+              "RelativeToolTip": "src\\NetGuard.Web\\Program.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAAAFsAAABqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-07T20:19:38.222Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
