@@ -44,7 +44,7 @@ builder.Services.AddSingleton<IDescriptionClassifier>(sp =>
 
     if (path is null || !File.Exists(path))
     {
-        logger.LogWarning("model.json not found (looked for {Path}). Severity comes from the CVSS thresholds until it is added.", path);
+        logger.LogWarning(" severity_model.json not found (looked for {Path}). Severity comes from the CVSS thresholds until it is added.", path);
         return new CvssThresholdClassifier();
     }
 

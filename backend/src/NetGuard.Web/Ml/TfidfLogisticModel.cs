@@ -114,12 +114,12 @@ public sealed class TfidfLogisticModel
 
     public static TfidfLogisticModel Load(string path)
     {
-        if (!File.Exists(path)) throw new FileNotFoundException("model.json was not found.", path);
+        if (!File.Exists(path)) throw new FileNotFoundException(" severity_model.json was not found.", path);
         var json = File.ReadAllText(path);
         return FromJson(json, path);
     }
 
-    public static TfidfLogisticModel FromJson(string json, string sourcePath = "model.json")
+    public static TfidfLogisticModel FromJson(string json, string sourcePath = "severity_model.json")
     {
         var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true, ReadCommentHandling = JsonCommentHandling.Skip };
         ModelFile? file;
@@ -129,10 +129,10 @@ public sealed class TfidfLogisticModel
         }
         catch (JsonException ex)
         {
-            throw new InvalidDataException("model.json is not valid JSON: " + ex.Message, ex);
+            throw new InvalidDataException("severmodel.json is not valid JSON: " + ex.Message, ex);
         }
 
-        if (file is null) throw new InvalidDataException("model.json parsed to nothing.");
+        if (file is null) throw new InvalidDataException("severity_model.json parsed to nothing.");
         return new TfidfLogisticModel(file, BuildTokenPattern(file.TokenPattern), sourcePath);
     }
 
@@ -150,28 +150,28 @@ public sealed class TfidfLogisticModel
         }
         catch (ArgumentException ex)
         {
-            throw new InvalidDataException("model.json token_pattern '" + pattern + "' is not a valid .NET regular expression: " + ex.Message, ex);
+            throw new InvalidDataException("severity_model.json token_pattern '" + pattern + "' is not a valid .NET regular expression: " + ex.Message, ex);
         }
     }
 
     private void Validate()
     {
-        if (_classes.Length == 0) throw new InvalidDataException("model.json: 'classes' is empty.");
-        if (_idf.Length == 0) throw new InvalidDataException("model.json: 'idf' is empty.");
+        if (_classes.Length == 0) throw new InvalidDataException("severity_model.json: 'classes' is empty.");
+        if (_idf.Length == 0) throw new InvalidDataException("severity_model.json: 'idf' is empty.");
         if (_coefficients.Length != _classes.Length)
-            throw new InvalidDataException("model.json: 'coef' has " + _coefficients.Length + " rows but 'classes' has " + _classes.Length + ".");
+            throw new InvalidDataException("severity_model.json: 'coef' has " + _coefficients.Length + " rows but 'classes' has " + _classes.Length + ".");
         if (_intercepts.Length != _classes.Length)
-            throw new InvalidDataException("model.json: 'intercept' has " + _intercepts.Length + " values but 'classes' has " + _classes.Length + ".");
+            throw new InvalidDataException("severity_model.json: 'intercept' has " + _intercepts.Length + " values but 'classes' has " + _classes.Length + ".");
         for (var i = 0; i < _coefficients.Length; i++)
         {
             if (_coefficients[i].Length != _idf.Length)
-                throw new InvalidDataException("model.json: 'coef' row " + i + " has " + _coefficients[i].Length + " columns but 'idf' has " + _idf.Length + ".");
+                throw new InvalidDataException("severity_model.json: 'coef' row " + i + " has " + _coefficients[i].Length + " columns but 'idf' has " + _idf.Length + ".");
         }
 
         foreach (var pair in _vocabulary)
         {
             if (pair.Value < 0 || pair.Value >= _idf.Length)
-                throw new InvalidDataException("model.json: vocabulary index " + pair.Value + " for '" + pair.Key + "' is outside 'idf' (length " + _idf.Length + ").");
+                throw new InvalidDataException("severity_model.json: vocabulary index " + pair.Value + " for '" + pair.Key + "' is outside 'idf' (length " + _idf.Length + ").");
         }
     }
 

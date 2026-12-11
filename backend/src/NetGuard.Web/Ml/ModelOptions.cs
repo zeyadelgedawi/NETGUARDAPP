@@ -6,7 +6,7 @@ namespace NetGuard.Web.Ml;
 /// </summary>
 public sealed class ModelOptions
 {
-    public string Path { get; set; } = "model.json";
+    public string Path { get; set; } = "severity_model.json";
 
     /// <summary>Returns the path to try, or null when no path is configured.</summary>
     public string? ResolvePath(string contentRootPath)

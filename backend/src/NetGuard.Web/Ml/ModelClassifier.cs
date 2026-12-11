@@ -13,7 +13,7 @@ public sealed class ModelClassifier : IDescriptionClassifier
 
     public TfidfLogisticModel Model { get; }
 
-    public string Source => "model.json";
+    public string Source => "severity_model.json";
 
     public Prediction Classify(string description, double cvss)
     {
